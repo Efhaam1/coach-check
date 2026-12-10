@@ -44,3 +44,7 @@ explanation teaches well.
 
 MIT for this code. Stockfish is used through the `stockfish` npm package (GPL-3.0) as a dependency, not
 copied into this repository.
+
+## Credits
+
+Diagram pieces in `report/coach-report.html`: the cburnett set by Colin M.L. Burnett, CC BY-SA 3.0.
