@@ -19,7 +19,7 @@ npm install
 node src/run-cases.mjs        # checks every recorded coach explanation in cases/coach-cases.json
 ```
 
-Result on the 10 recorded explanations: **4 wrong claims flagged, 4 correct claims passed, 2 marked
+Result on the 10 recorded explanations: **4 flagged (3 false material claims and 1 explanation that leaves out a forced mate), 4 correct claims passed, 2 marked
 "needs a human"** (pawn counts that change further down the line). No false alarms.
 
 The deep re-check adds about 0.6–1.3 s per checked explanation, measured with Stockfish 18's
