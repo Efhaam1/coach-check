@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mate in 11, called pressure</title>
+<meta name="claude:search" content="A short, engine-checked note on an AI chess coach: it played a forced mate-in-11 line and called it heavy pressure, and miscounted material that comes back. Chess diagrams with arrows, a depth chart showing a fast search missing the mate, and terminal output from a small checker that flags both errors. Reads like an annotated chess column crossed with a bug report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: short, fair, a chess player who also writes code; respect for the product
+   IDEA: an annotated games column: one diagram, the coach's words, the engine's answer, then the patch
+   PICTURE: the endgame board with the played move in red and the mating move in blue
+   COLOUR and TYPE: slate board squares, ink on white, red = wrong, blue = right; Archivo + Inter
+   LAYOUT: hook title + board, three figures, two short cases, the check running, what it gets right */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1216);--ink:light-dark(#14171c,#e8ebf0);--mute:light-dark(#5b6472,#9aa4b2);--line:light-dark(#e3e7ed,#262c35);--lt:light-dark(#e6ebf2,#c9d2df);--dk:light-dark(#8b9cb5,#6f819c);--bad:#d13b2e;--good:#2f6fd6;--card:light-dark(#f5f7fa,#161b22);--term:#0f141a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}h3{font-size:19px}
+p{max-width:66ch;margin:.5em 0}.mute{color:var(--mute)}.s{font-size:13px}.bad{color:var(--bad)}.good{color:var(--good)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.figs{display:flex;flex-wrap:wrap;gap:12px 30px;margin:20px 0 4px;padding:14px 0;border-block:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(26px,3.2vw,38px)/1 Archivo,sans-serif}.figs span{font-size:13px;color:var(--mute)}
+.board{width:100%;max-width:440px;aspect-ratio:1;display:block;border-radius:6px;box-shadow:0 10px 30px -18px #0006}
+.case{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.quote{display:block;border-left:3px solid var(--mute);padding:4px 0 4px 14px;margin:10px 0;font-style:italic;max-width:64ch}.quote.bad{border-color:var(--bad)}
+.rows{display:grid;gap:6px;max-width:620px;margin:14px 0}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.bar{height:18px;border-radius:4px;background:var(--dk)}.bar.mate{background:var(--good)}.row .v{text-align:right;font-weight:600;white-space:nowrap}
+.term{background:var(--term);color:#d7dde6;border-radius:10px;padding:16px 18px;font:13px/1.65 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.term .f{color:#ff7b6e}.term .o{color:#7fb2ff}.term .h{color:#e3c26b}.term .d{color:#7d8794}
+ul.tight{margin:.4em 0;padding-left:1.2em}ul.tight li{margin:.25em 0;max-width:66ch}
+.fen{font:13px ui-monospace,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere}
+a{color:var(--good)}a:focus-visible{outline:2px solid var(--good);outline-offset:2px}
+@media(max-width:760px){.hero,.case{grid-template-columns:minmax(0,1fr)}.board{max-width:360px}}
+@media(max-width:600px){.row{grid-template-columns:92px minmax(0,1fr) 56px}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="s mute">AI chess coach, checked against Stockfish 18 · December 2026</p>
+    <h1>The coach played the mate-in-11 line, and called it "heavy pressure"</h1>
+    <p>I played two games against the coach and checked its claims with chess.js and Stockfish. Most were right. The ones that weren't came from two causes, and a small check catches both before the explanation is written.</p>
+    <div class="figs">
+      <div><b>28</b><span>claims checked by hand</span></div>
+      <div><b class="good">23</b><span>correct</span></div>
+      <div><b class="bad">4</b><span>wrong, in 2 positions</span></div>
+      <div><b>0.67 s</b><span>re-check that finds the mate</span></div>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <svg class="board" data-fen="8/8/R1p2k2/2P4r/1P3Kp1/5b2/3R4/8" data-arrows="a6c6:bad,d2d6:good" role="img" aria-label="Endgame: White rooks a6 and d2, king f4, pawns b4 c5; Black king f6, rook h5, bishop f3, pawns c6 g4."></svg>
+    <figcaption class="s mute" style="margin-top:8px">White to move. <span class="bad">Red</span>: 50.Rxc6+, played. <span class="good">Blue</span>: 50.Rd6+, mate in 11. Light discs are White, dark discs Black, small discs pawns.</figcaption>
+  </figure>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>1 · It found the right moves, but a fast search doesn't see the mate</h2>
+  <span class="quote bad">"This loses a rook." (on 50.Rxc6+)</span>
+  <span class="quote bad">"…you maintain your full material advantage of a rook for a bishop while keeping me under heavy pressure." (on 50.Rd6+ Kf7 51.Ra7+ Ke8 52.Rdd7)</span>
+  <p>Both are off. After 50.Rxc6+ Bxc6 51.Rd6+, the rook forks king and bishop and wins the material straight back (White is still +4.3). And the coach's own line, 50.Rd6+, is a forced mate. Stockfish only reports the mate once it searches deeper:</p>
+  <div class="rows" id="depth"></div>
+  <p class="s mute">Stockfish 18, single thread. Blue = forced mate found. The fast searches play exactly the coach's line. That suggests, though I can't confirm it from outside, that the explanation is written from a quick search.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap case">
+  <svg class="board" data-fen="r2q1rk1/ppp2ppp/2n1b3/3n4/2B5/5N2/1P2QPPP/R1BR2K1" data-arrows="f3h4:bad,f3g5:good"></svg>
+  <div>
+    <h2>2 · The same miscount in a different game</h2>
+    <span class="quote">"This hands me a winning position." (after 15.Nh4, which is right: −0.3 → −2.8)</span>
+    <span class="quote bad">"…[15.Ng5] leads to a position where you are only a single pawn behind… you would have stayed much closer in material than you did in the game."</span>
+    <p>After 15.Nh4 Qxh4 16.Bxd5 Bxd5 17.Rxd5, White's material is exactly what it was before Nh4. Nothing was lost. And the Ng5 line keeps White two pawns down, not one. The verdict is right, but the reason assumes the knight is simply gone, like "loses a rook" above.</p>
+    <p class="fen">r2q1rk1/ppp2ppp/2n1b3/3n4/2B5/5N2/1P2QPPP/R1BR2K1 w - - 2 15</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>3 · A check that catches both, before the words are written</h2>
+  <ul class="tight">
+    <li><b>Material:</b> count it at the end of the forcing line, not after one recapture.</li>
+    <li><b>Mate:</b> when the position is already decisive, re-search deeper. If it's mate, the explanation has to say so.</li>
+    <li>Code decides every verdict. Here the claims are found with simple rules; a language model could extract them to JSON instead.</li>
+  </ul>
+  <p>Run on all 10 recorded coach explanations (real output, shortened to fit):</p>
+<div class="term"><span class="d">$ node src/run-cases.mjs</span>
+
+G1-50 Rxc6+  (best Rd6+ M11, re-checked deep in 666 ms)
+   <span class="f">FLAG</span>   "loses a rook"  ->  net material after the forcing line: -1 (claim implies −5)
+   <span class="f">FLAG</span>   describes the best line as "heavy pressure"  ->  best line is M11 (Rd6+ Ke7 Ra7+ Ke8 Rdd7)
+
+G2-15 Nh4  (best Ng5 -0.15)
+   <span class="f">FLAG</span>   "single pawn behind"  ->  you are 2 pawns down, both after the coach's line and at the end of the forcing line
+   <span class="f">FLAG</span>   "closer in material than in the game"  ->  better line ends -2; played line ends -2
+
+G1-49 Rxf3   <span class="o">OK</span>     "loses a rook for a bishop"  ->  net -1 (claim implies −2)
+G1-49 Kg3    <span class="o">OK</span>     "full rook ahead"            ->  material at the end of that line: +5
+G2-16 Qh5    <span class="o">OK</span>     "knight for two pawns" / "win a knight"
+G2-13 Ba2    <span class="h">HUMAN</span>  "the missing pawn"  ->  2 down after the coach's line, 1 down a few moves later
+
+<span class="d">10 claims checked: 4 OK, 4 flagged, 2 need a human</span></div>
+  <p>All 4 wrong claims were caught, with no false alarms. The re-check took 0.6–1.3 s per explanation using a single-thread WebAssembly build on a laptop, and it only runs when the coach is about to explain a decisive position.</p>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>What it gets right</h2>
+  <ul class="tight">
+    <li>Verdicts on bad moves, e.g. 15.Qd2 "lets me back into the game" (+2.1 → +0.4), with the right fix: Qf3 against the pinned f6 knight.</li>
+    <li>Attacker and defender counts: "attacked twice and defended only once" on d5 (chess.js: c4 and d1 against d8).</li>
+    <li>Missed wins at equality: "you had an opportunity to win a knight… a knight for two pawns" (+3.0, and the count is right).</li>
+    <li>Sound sacrifices aren't called mistakes (13.Nxg5, the engine's top move), and a replayed move got the same verdict a week later.</li>
+  </ul>
+  <p class="s mute">Method: two games on the web coach, 4 and 11 December 2026, played by hand. Every position was replayed in chess.js and checked with Stockfish 18 (npm build). This is a spot check, not an error rate. It checks facts, not whether an explanation teaches well.</p>
+  <p class="s">Efhaam: software engineer and chess coach, building Teach64 (live AI chess classes with voice and board tracking).</p>
+</div></section>
+
+<script>
+{
+const piece=(cx,cy,ch)=>{const w=ch===ch.toUpperCase(),t=ch.toUpperCase(),fill=w?'#fff':'#1b1e24',ink=w?'#1b1e24':'#fff';
+  if(t==='P')return `<circle cx="${cx}" cy="${cy}" r="9" fill="${fill}" stroke="${ink}" stroke-width="1.6"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="15" fill="${fill}" stroke="${ink}" stroke-width="1.6"/><text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="${ink}" style="font-family:Archivo,Inter,Arial,sans-serif">${t}</text>`};
+const sq=s=>[s.charCodeAt(0)-97,8-Number(s[1])];
+function draw(el){
+  let out='';
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++)out+=`<rect x="${f*40}" y="${r*40}" width="40" height="40" fill="var(--${(r+f)%2?'dk':'lt'})"/>`;
+  el.dataset.fen.split('/').forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){f+=+ch;continue}out+=piece(f*40+20,r*40+20,ch);f++}});
+  for(let i=0;i<8;i++)out+=`<text x="${i*40+36}" y="317" font-size="7" text-anchor="end" fill="#0008">${'abcdefgh'[i]}</text><text x="2" y="${i*40+9}" font-size="7" fill="#0008">${8-i}</text>`;
+  (el.dataset.arrows||'').split(',').filter(Boolean).forEach(a=>{const[m,c]=a.split(':');const[x1,y1]=sq(m.slice(0,2)),[x2,y2]=sq(m.slice(2,4));
+    const col=c==='bad'?'#d13b2e':'#2f6fd6',id='h'+Math.random().toString(36).slice(2);
+    const X1=x1*40+20,Y1=y1*40+20,X2=x2*40+20,Y2=y2*40+20,L=Math.hypot(X2-X1,Y2-Y1),k=(L-14)/L;
+    out+=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs><line x1="${X1}" y1="${Y1}" x2="${X1+(X2-X1)*k}" y2="${Y1+(Y2-Y1)*k}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".82" marker-end="url(#${id})"/>`});
+  el.setAttribute('viewBox','0 0 320 320');el.innerHTML=out;
+}
+document.querySelectorAll('svg.board').forEach(draw);
+const depth=[['20k nodes · d14','+5.9',5.85],['50k nodes · d14','+6.1',6.14],['100k nodes · d16','+6.8',6.81],['250k nodes · d29','mate 11',null],['1M nodes · d43','mate 10',null],['8M nodes · d63','mate 10',null]];
+document.getElementById('depth').innerHTML=depth.map(([n,v,x])=>`<div class="row"><span>${n}</span><div class="bar${x===null?' mate':''}" style="width:${x===null?100:Math.round(x*10)}%"></div><span class="v ${x===null?'good':''}">${v}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

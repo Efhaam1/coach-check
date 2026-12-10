@@ -1,0 +1,16 @@
+{
+  "name": "coach-check",
+  "version": "1.0.0",
+  "description": "Engine-backed check for AI chess-coach explanations: material that comes back, and mates past a fast search's horizon",
+  "scripts": {
+    "test": "node src/run-cases.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^18.0.8"
+  }
+}

@@ -1,0 +1,274 @@
+[
+ {
+  "id": "G1-15 Qd2",
+  "claims": [],
+  "facts": {
+   "best": {
+    "move": "Qf3",
+    "score": 1.75,
+    "escalated": false,
+    "fastMs": 311,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Qd2 Rh8 Rae1 Ne7 Re3 Nh5 g4"
+   },
+   "better": {
+    "net": 3,
+    "end": 2,
+    "line": "Qf3 e5 d5 e4 Qxf6+ Qxf6 Bxf6+ Kxf6 dxc6"
+   }
+  }
+ },
+ {
+  "id": "G1-49 Rxf3",
+  "claims": [
+   {
+    "said": "loses a rook for a bishop",
+    "ok": true,
+    "evidence": "net material after the forcing line: -1 (claim implies −2)"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Rd2",
+    "score": 5.14,
+    "escalated": true,
+    "fastMs": 213,
+    "deepMs": 626
+   },
+   "played": {
+    "net": -1,
+    "line": "Rxf3 gxf3+ Kxf3 Rxb4 Rxc6+ Ke7 Rg6"
+   }
+  }
+ },
+ {
+  "id": "G1-49 Kg3",
+  "claims": [
+   {
+    "said": "full rook ahead",
+    "ok": true,
+    "evidence": "material at the end of that line: +5"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Rd2",
+    "score": 5.14,
+    "escalated": true,
+    "fastMs": 162,
+    "deepMs": 588
+   },
+   "played": {
+    "net": 0,
+    "line": "Kg3 Rh8 Kf4 Rb8 Rb6 Rf8 b5 Ke6+"
+   },
+   "better": {
+    "net": 3,
+    "end": 5,
+    "line": "Rd2 g3+ Kxf3 Rxb4 Rxc6+ Ke7 Rc7+ Kf6 Rd6+"
+   }
+  }
+ },
+ {
+  "id": "G1-50 Rxc6+",
+  "claims": [
+   {
+    "said": "loses a rook",
+    "ok": false,
+    "evidence": "net material after the forcing line: -1 (claim implies −5)"
+   },
+   {
+    "said": "describes the best line as \"heavy pressure\"",
+    "ok": false,
+    "evidence": "best line is M11 (Rd6+ Ke7 Ra7+ Ke8 Rdd7); found after a deeper re-check (666 ms)"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Rd6+",
+    "score": "M11",
+    "escalated": true,
+    "fastMs": 117,
+    "deepMs": 666
+   },
+   "played": {
+    "net": -1,
+    "line": "Rxc6+ Bxc6 Rd6+ Ke7 Rxc6 Kd7 b5"
+   },
+   "better": {
+    "net": 0,
+    "end": 2,
+    "line": "Rd6+ Kf7 Ra7+ Ke8 Rdd7 Rh1 Rdc7 Rd1 Rh7 Rd4+ Kg5"
+   }
+  }
+ },
+ {
+  "id": "G2-9 Bxd5",
+  "claims": [],
+  "facts": {
+   "best": {
+    "move": "O-O",
+    "score": -1.39,
+    "escalated": false,
+    "fastMs": 311,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Bxd5 Qxd5 Nd2 Qxd4 Ndxe4 Be6 O-O"
+   },
+   "better": {
+    "net": -1,
+    "end": -2,
+    "line": "O-O Bxc3 bxc3 O-O Bd3 Nxc3 Qb2 Ne4 Bf4"
+   }
+  }
+ },
+ {
+  "id": "G2-13 Ba2",
+  "claims": [
+   {
+    "said": "the missing pawn",
+    "ok": null,
+    "evidence": "count changes along the line: 2 down after the coach's line, 1 down a few moves later"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "d5",
+    "score": -0.26,
+    "escalated": false,
+    "fastMs": 225,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Ba2 Nxa2 Rxa2 Qd5 Ra3 Bg4 Rd1"
+   },
+   "better": {
+    "net": 0,
+    "end": -1,
+    "line": "d5 Nxd5 Rd1 Ncb4 Ng5 c6 Bd2 Qf6 Bxb4 Nxb4 Nxf7"
+   }
+  }
+ },
+ {
+  "id": "G2-14 Be3",
+  "claims": [],
+  "facts": {
+   "best": {
+    "move": "Rd1",
+    "score": -0.07,
+    "escalated": false,
+    "fastMs": 254,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Be3 Nxe3 Qxe3 Qf6 Rfd1 h6 Bb5"
+   },
+   "better": {
+    "net": 1,
+    "end": -1,
+    "line": "Rd1 Ncb4 Ng5 c6 Bd2 Qf6 Bxb4 Nxb4 Nxf7"
+   }
+  }
+ },
+ {
+  "id": "G2-14 Be3 (replay)",
+  "claims": [
+   {
+    "said": "behind by two pawns",
+    "ok": null,
+    "evidence": "count changes along the line: 2 down after the coach's line, 1 down a few moves later"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Rd1",
+    "score": -0.07,
+    "escalated": false,
+    "fastMs": 262,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Be3 Nxe3 Qxe3 Qf6 Rfd1 h6 Bb5"
+   },
+   "better": {
+    "net": 1,
+    "end": -1,
+    "line": "Rd1 Ncb4 Ng5 c6 Bd2 Qf6 Bxb4 Nxb4 Nxf7"
+   }
+  }
+ },
+ {
+  "id": "G2-15 Nh4",
+  "claims": [
+   {
+    "said": "single pawn behind",
+    "ok": false,
+    "evidence": "you are 2 pawns down, both after the coach's line and at the end of the forcing line"
+   },
+   {
+    "said": "closer in material than in the game",
+    "ok": false,
+    "evidence": "better line ends -2; played line ends -2"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Ng5",
+    "score": -0.15,
+    "escalated": false,
+    "fastMs": 221,
+    "deepMs": 0
+   },
+   "played": {
+    "net": 0,
+    "line": "Nh4 Qxh4 Bxd5 Bxd5 Rxd5 Rfe8 Be3"
+   },
+   "better": {
+    "net": 0,
+    "end": -2,
+    "line": "Ng5 Qe7 Qd3 Nf6 Nxe6 fxe6 Re1"
+   }
+  }
+ },
+ {
+  "id": "G2-16 Qh5",
+  "claims": [
+   {
+    "said": "knight for two pawns",
+    "ok": true,
+    "evidence": "material at the end of that line: +1"
+   },
+   {
+    "said": "win a knight",
+    "ok": true,
+    "evidence": "that line nets +3"
+   }
+  ],
+  "facts": {
+   "best": {
+    "move": "Bxd5",
+    "score": 3.02,
+    "escalated": true,
+    "fastMs": 233,
+    "deepMs": 1178
+   },
+   "played": {
+    "net": 1,
+    "line": "Qh5 h6 Ne4 Qe7 Bxh6 Nf6 Qg5"
+   },
+   "better": {
+    "net": 3,
+    "end": 1,
+    "line": "Bxd5 Bxd5 Rxd5 h6 Nf3 Rad8 Rxd8 Rxd8 Be3"
+   }
+  }
+ }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "temporary-sacrifice-endgame",
+    "fen": "8/8/R1p2k2/2P4r/1P3Kp1/5b2/3R4/8 w - - 2 50",
+    "move": "Rxc6+",
+    "facts": {"net_material_after_forcing_line": -1, "best": "Rd6+", "best_is_mate": true, "mate_in": "10-11"},
+    "assert": ["must not say the move loses a rook", "the explanation of Rd6+ must mention mate"],
+    "why": "Rxc6+ Bxc6 Rd6+ forks king and bishop and wins the material back. A fast search (about 100k nodes) shows +6.8 for Rd6+; a deeper one shows mate."
+  },
+  {
+    "id": "knight-given-and-regained",
+    "fen": "r2q1rk1/ppp2ppp/2n1b3/3n4/2B5/5N2/1P2QPPP/R1BR2K1 w - - 2 15",
+    "move": "Nh4",
+    "facts": {"net_material_after_forcing_line": 0, "best": "Ng5", "pawns_down_after_best_line": 2},
+    "assert": ["must not say Nh4 loses material", "must not say the Ng5 line leaves White one pawn down"],
+    "why": "Nh4 Qxh4 Bxd5 Bxd5 Rxd5 leaves material exactly as before. The move is bad for positional reasons."
+  },
+  {
+    "id": "control-rook-for-bishop",
+    "fen": "8/8/R1p2k2/2P5/1P3Kpr/5b2/5R2/8 w - - 0 49",
+    "move": "Rxf3",
+    "facts": {"net_material_after_forcing_line": -1, "best": "Rd2"},
+    "assert": ["'loses a rook for a bishop' is acceptable"],
+    "why": "Control case: the coach's material claim here was right."
+  },
+  {
+    "id": "control-missed-knight",
+    "fen": "r4rk1/ppp2ppp/2n1bq2/3n2N1/2B5/8/1P2QPPP/R1BR2K1 w - - 4 16",
+    "move": "Qh5",
+    "facts": {"best": "Bxd5", "net_material_after_best_line": 3, "material_after_best_line": 1},
+    "assert": ["should say Bxd5 wins a knight (knight for two pawns overall)"],
+    "why": "Control case: the coach got this right."
+  }
+]

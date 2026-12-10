@@ -1,0 +1,9 @@
+node_modules/
+# private working notes and outreach drafts (kept local)
+report/outreach-draft.md
+report/findings.md
+report/test-log.md
+# helpers that clicked the coach's board by hand-testing in a browser (kept local)
+src/wb.mjs
+src/play.mjs
+src/next.mjs
